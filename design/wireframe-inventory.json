@@ -1,0 +1,114 @@
+[
+  {
+    "role": "customer",
+    "screen": "my_orders_app",
+    "path": "wireframes/customer/stitch_multiplatform_ui_wireframe_design/my_orders_app/code.html",
+    "sha256": "403d4e39d82818a42e2152332f60ab6999972cf9847b1ecdaf2648adcfa8d71f",
+    "title": "My Orders (App) — Urban Company",
+    "externalRuntime": true
+  },
+  {
+    "role": "customer",
+    "screen": "my_orders_website",
+    "path": "wireframes/customer/stitch_multiplatform_ui_wireframe_design/my_orders_website/code.html",
+    "sha256": "97096b37b826abe5860857f626f956ce8771a2fe86cdd8a77173c42a6cfddd36",
+    "title": "My Orders (Website) — Urban Company",
+    "externalRuntime": true
+  },
+  {
+    "role": "customer",
+    "screen": "profile_app",
+    "path": "wireframes/customer/stitch_multiplatform_ui_wireframe_design/profile_app/code.html",
+    "sha256": "9290222dca8d6ca82a600a11874df724841aa4a4257b88385b1c1c4f17d6837e",
+    "title": "Profile (App) — Urban Company",
+    "externalRuntime": true
+  },
+  {
+    "role": "customer",
+    "screen": "profile_website",
+    "path": "wireframes/customer/stitch_multiplatform_ui_wireframe_design/profile_website/code.html",
+    "sha256": "9464da6430fc0bbad1f6d478f1216be6660d9d072fd002f76f68877c4262b81c",
+    "title": "Profile (Website) — Urban Company",
+    "externalRuntime": true
+  },
+  {
+    "role": "customer",
+    "screen": "uc_homepage_app",
+    "path": "wireframes/customer/stitch_multiplatform_ui_wireframe_design/uc_homepage_app/code.html",
+    "sha256": "5c7a9e2f809a712cd1a57f49751b8fc604c08f0c292838c3e3cc310948bafea0",
+    "title": "UC Homepage (App) — Urban Company",
+    "externalRuntime": true
+  },
+  {
+    "role": "customer",
+    "screen": "uc_homepage_website",
+    "path": "wireframes/customer/stitch_multiplatform_ui_wireframe_design/uc_homepage_website/code.html",
+    "sha256": "003dd7d40e7013b62bd09eef7ec8869fda6c9839b7390378368f8db03f9e0bdb",
+    "title": "UC Homepage (Website) — Urban Company",
+    "externalRuntime": true
+  },
+  {
+    "role": "provider",
+    "screen": "1._pro_role_selection",
+    "path": "wireframes/provider/stitch_multiplatform_ui_wireframe_design/1._pro_role_selection/code.html",
+    "sha256": "30c474360d07e660f2d36912a4eb2fd5358b70c9396f734ac1f645ea0ca247ae",
+    "title": "1. Role Selection — Urban Company Pro",
+    "externalRuntime": true
+  },
+  {
+    "role": "provider",
+    "screen": "2._pro_login",
+    "path": "wireframes/provider/stitch_multiplatform_ui_wireframe_design/2._pro_login/code.html",
+    "sha256": "2e27da1068d9244807e5fffe79d7dd5a09f807ac2c12d4275b8c7969ae8248ab",
+    "title": "2. Professional Login — Urban Company Pro",
+    "externalRuntime": true
+  },
+  {
+    "role": "provider",
+    "screen": "3._pro_my_appointments",
+    "path": "wireframes/provider/stitch_multiplatform_ui_wireframe_design/3._pro_my_appointments/code.html",
+    "sha256": "0a3384fa680e2f0299aa74d4e44556261f21192e1b7795d01c4c5cef2ba78f80",
+    "title": "3. My Appointments Dashboard — Urban Company Pro",
+    "externalRuntime": true
+  },
+  {
+    "role": "provider",
+    "screen": "4._pro_appointment_details",
+    "path": "wireframes/provider/stitch_multiplatform_ui_wireframe_design/4._pro_appointment_details/code.html",
+    "sha256": "d53c55107184ddd1fa551559a4878023bce3544d56448b73ca8b2e7e81fc330b",
+    "title": "4. Appointment Details — Urban Company Pro",
+    "externalRuntime": true
+  },
+  {
+    "role": "provider",
+    "screen": "5._pro_on_time_confirmation",
+    "path": "wireframes/provider/stitch_multiplatform_ui_wireframe_design/5._pro_on_time_confirmation/code.html",
+    "sha256": "3072eee77e25b01f469419a922daa76bd8fb2fc09a8a8aa29815a1f0da7ab9e3",
+    "title": "5. On-Time Confirmation — Urban Company Pro",
+    "externalRuntime": true
+  },
+  {
+    "role": "provider",
+    "screen": "6._pro_report_a_delay",
+    "path": "wireframes/provider/stitch_multiplatform_ui_wireframe_design/6._pro_report_a_delay/code.html",
+    "sha256": "d8edbb51111ff1076552e0aab739a934664b58759f4ab4e926f68cc79021bb61",
+    "title": "6. Report a Delay — Urban Company Pro",
+    "externalRuntime": true
+  },
+  {
+    "role": "provider",
+    "screen": "7._pro_cancel_appointment",
+    "path": "wireframes/provider/stitch_multiplatform_ui_wireframe_design/7._pro_cancel_appointment/code.html",
+    "sha256": "d278ffe4459526b550d0b4728e29f2fb6201e5e0e8a79fbc781f57d90dc3b993",
+    "title": "7. Cancel Appointment — Urban Company Pro",
+    "externalRuntime": true
+  },
+  {
+    "role": "provider",
+    "screen": "8._pro_customer_response_states",
+    "path": "wireframes/provider/stitch_multiplatform_ui_wireframe_design/8._pro_customer_response_states/code.html",
+    "sha256": "7c9148e4b99956d6def7824af8e7709bae756de4dbfe36a52d0d41dee7d55af2",
+    "title": "8. Customer Response States — Urban Company Pro",
+    "externalRuntime": true
+  }
+]

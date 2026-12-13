@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile (Website) — Urban Company</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6E42E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F3EFFD',
+        'on-primary-container': '#4A25AA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'surface-container-low': '#F7F7F7',
+        'surface-container': '#EFEFEF',
+        'on-surface-variant': '#545454',
+        'outline': '#D1D5DB',
+        'outline-variant': '#E5E7EB',
+        'brand-black': '#0F0F0F',
+        'on-brand-black': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF6E6',
+        'on-warning-container': '#78350F',
+        'warning-badge': '#FBE6C2',
+        'on-warning-badge': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'promo-violet': '#7C4DFF',
+        'on-promo-violet': '#FFFFFF',
+        'promo-magenta': '#9D174D',
+        'on-promo-magenta': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Website Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#uc" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-8 h-8 rounded bg-brand-black text-on-brand-black flex items-center justify-center">
+            <span class="font-headline text-label-md" data-design-text-token="label-md">UC</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Urban Company</span>
+        </a>
+
+        <nav aria-label="Primary website navigation" class="flex items-center gap-gutter-lg shrink-0">
+          <a href="#uc" class="py-gutter-xs border-b-2 border-transparent font-body text-label-lg text-on-surface-variant hover:text-on-surface" data-design-text-token="label-lg">UC</a>
+          <a href="#orders" class="py-gutter-xs border-b-2 border-transparent font-body text-label-lg text-on-surface-variant hover:text-on-surface" data-design-text-token="label-lg">My bookings</a>
+          <a href="#profile" aria-current="page" class="py-gutter-xs border-b-2 border-primary font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Profile</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Centered Profile Container -->
+    <main class="max-w-2xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Customer Identity Block -->
+      <section aria-label="Customer identity" class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Verified Customer</h1>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">+91 7838566561</p>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Edit profile" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+        </button>
+      </section>
+
+      <!-- Refer & Earn Card -->
+      <a href="#refer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-surface-container-low">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mail</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Refer &amp; earn ₹50</span>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Get ₹50 when your friend completes their first booking</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-title-lg text-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <!-- Account Navigation List -->
+      <nav aria-label="Account menu">
+        <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="divide-y divide-outline-variant">
+          <li>
+            <a href="#plans" class="flex items-center justify-between py-gutter-md px-gutter-sm rounded hover:bg-surface-container-low">
+              <span class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">assignment</span>
+                <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">My Plans</span>
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="#bookings" class="flex items-center justify-between py-gutter-md px-gutter-sm rounded hover:bg-surface-container-low">
+              <span class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">receipt_long</span>
+                <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">My bookings</span>
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="#help" class="flex items-center justify-between py-gutter-md px-gutter-sm rounded hover:bg-surface-container-low">
+              <span class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">support_agent</span>
+                <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Help center</span>
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="#passes" class="flex items-center justify-between py-gutter-md px-gutter-sm rounded hover:bg-surface-container-low">
+              <span class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">card_membership</span>
+                <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Passes &amp; membership</span>
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="#rating" class="flex items-center justify-between py-gutter-md px-gutter-sm rounded hover:bg-surface-container-low">
+              <span class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">star</span>
+                <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">My rating</span>
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="#addresses" class="flex items-center justify-between py-gutter-md px-gutter-sm rounded hover:bg-surface-container-low">
+              <span class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Manage addresses</span>
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="#settings" class="flex items-center justify-between py-gutter-md px-gutter-sm rounded hover:bg-surface-container-low">
+              <span class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">settings</span>
+                <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Settings</span>
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+          <li>
+            <a href="#about" class="flex items-center justify-between py-gutter-md px-gutter-sm rounded hover:bg-surface-container-low">
+              <span class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">info</span>
+                <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">About UC</span>
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Logout Button -->
+      <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="w-full inline-flex items-center justify-center bg-surface text-error border border-outline-variant px-gutter-xl py-gutter-sm min-h-11 rounded font-label text-label-lg hover:bg-surface-container-low">
+        <span data-design-text-token="label-lg">Logout</span>
+      </button>
+
+    </main>
+
+  </div>
+
+
+</body></html>

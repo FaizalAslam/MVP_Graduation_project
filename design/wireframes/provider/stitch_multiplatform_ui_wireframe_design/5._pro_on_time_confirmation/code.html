@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5. On-Time Confirmation — Urban Company Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6E42E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F3EFFD',
+        'on-primary-container': '#4A25AA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'surface-container-low': '#F7F7F7',
+        'surface-container': '#EFEFEF',
+        'on-surface-variant': '#545454',
+        'outline': '#D1D5DB',
+        'outline-variant': '#E5E7EB',
+        'brand-black': '#0F0F0F',
+        'on-brand-black': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF6E6',
+        'on-warning-container': '#78350F',
+        'warning-badge': '#FBE6C2',
+        'on-warning-badge': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'promo-violet': '#7C4DFF',
+        'on-promo-violet': '#FFFFFF',
+        'promo-magenta': '#9D174D',
+        'on-promo-magenta': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Pro Navigation -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#details" aria-label="Back to Appointment details" class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="w-8 h-8 rounded bg-brand-black text-on-brand-black flex items-center justify-center">
+            <span class="font-headline text-label-md" data-design-text-token="label-md">UC</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Confirm on-time arrival</span>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-low font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Screen 5 · On-Time Confirmation</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-2xl w-full mx-auto px-gutter-lg py-gutter-xl flex-1 flex flex-col justify-center gap-gutter-lg">
+
+      <!-- Confirmation Dialog Card -->
+      <section aria-labelledby="ontime-heading" class="border border-outline-variant rounded-md p-gutter-xl bg-surface flex flex-col gap-gutter-lg">
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-11 h-11 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Booking #UC-849201 · Ananya Verma</span>
+            <h1 id="ontime-heading" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">Confirm arrival for 3:00 PM?</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">We will notify Ananya Verma that you are on schedule to arrive at H37, Block H, Saket by 3:00 PM today.</p>
+          </div>
+        </div>
+
+        <div id="ontime-actions" class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+          <a href="#details" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center bg-surface text-on-surface border border-outline-variant px-gutter-lg py-gutter-sm min-h-10 rounded font-label text-label-lg hover:bg-surface-container-low">
+            <span data-design-text-token="label-lg">Back</span>
+          </a>
+          <button id="confirm-ontime-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-10 rounded font-label text-label-lg hover:opacity-95 disabled:opacity-40">
+            <span id="confirm-ontime-label" data-design-text-token="label-lg">Confirm on-time arrival</span>
+          </button>
+        </div>
+
+        <!-- Success Banner (Post-submission) -->
+        <div id="ontime-success" role="status" class="border border-success rounded-md bg-success-container p-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-success text-title-lg shrink-0" aria-hidden="true">mark_chat_read</span>
+          <span class="font-label text-label-lg text-on-success-container tabular-nums" data-design-text-token="label-lg">Customer notified: arrival confirmed for 3:00 PM.</span>
+        </div>
+
+        <!-- Notification Delivery Failure Banner (Separate state) -->
+        <div id="ontime-failure" hidden role="alert" class="border border-error rounded-md bg-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-error text-title-lg shrink-0" aria-hidden="true">sms_failed</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-md text-error" data-design-text-token="label-md">Notification delivery failed</span>
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Your arrival was recorded, but the customer SMS/push notification failed to deliver.</span>
+            </div>
+          </div>
+          <button id="retry-notify-btn" type="button" class="px-gutter-md py-gutter-xs rounded border border-primary text-primary font-label text-label-md shrink-0 hover:bg-primary-container">
+            <span data-design-text-token="label-md">Retry notification</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Demo State Controls + Wireframe Annotations -->
+    <aside aria-label="Demo controls and wireframe annotations" class="border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">DEMO STATE CONTROLS (SEPARATE FROM PRO UI):</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="demo-ontime-success" type="button" class="px-gutter-sm py-gutter-xs rounded border border-primary bg-surface font-label text-label-md text-primary"><span data-design-text-token="label-md">Success state</span></button>
+          <button id="demo-ontime-fail" type="button" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Notification failure</span></button>
+        </div>
+      </div>
+      <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-primary" data-design-text-token="body-sm">FLOW: Screen 4 (I&#39;ll arrive on time) → Screen 5 → Back to Screen 4 (Confirmed)</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Customer impact: Customer My bookings shows &#34;Rahul Sharma is arriving on time by 3:00 PM&#34;; button locks to prevent duplicates.</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    const btn = document.getElementById('confirm-ontime-btn');
+    const lbl = document.getElementById('confirm-ontime-label');
+    const successBox = document.getElementById('ontime-success');
+    const failBox = document.getElementById('ontime-failure');
+
+    btn.addEventListener('click', () => {
+      btn.disabled = true;
+      lbl.textContent = 'Notifying customer...';
+      setTimeout(() => {
+        lbl.textContent = 'Confirmed';
+        failBox.setAttribute('hidden', '');
+        successBox.removeAttribute('hidden');
+      }, 400);
+    });
+
+    document.getElementById('demo-ontime-success').addEventListener('click', () => {
+      failBox.setAttribute('hidden', '');
+      successBox.removeAttribute('hidden');
+    });
+
+    document.getElementById('demo-ontime-fail').addEventListener('click', () => {
+      successBox.setAttribute('hidden', '');
+      failBox.removeAttribute('hidden');
+    });
+
+    document.getElementById('retry-notify-btn').addEventListener('click', () => {
+      failBox.setAttribute('hidden', '');
+      successBox.removeAttribute('hidden');
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4. Appointment Details — Urban Company Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6E42E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F3EFFD',
+        'on-primary-container': '#4A25AA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'surface-container-low': '#F7F7F7',
+        'surface-container': '#EFEFEF',
+        'on-surface-variant': '#545454',
+        'outline': '#D1D5DB',
+        'outline-variant': '#E5E7EB',
+        'brand-black': '#0F0F0F',
+        'on-brand-black': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF6E6',
+        'on-warning-container': '#78350F',
+        'warning-badge': '#FBE6C2',
+        'on-warning-badge': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'promo-violet': '#7C4DFF',
+        'on-promo-violet': '#FFFFFF',
+        'promo-magenta': '#9D174D',
+        'on-promo-magenta': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Pro Navigation -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#dashboard" aria-label="Back to My appointments" class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="w-8 h-8 rounded bg-brand-black text-on-brand-black flex items-center justify-center">
+            <span class="font-headline text-label-md" data-design-text-token="label-md">UC</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Appointment details</span>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-low font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Screen 4 · Appointment Details</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-3xl w-full mx-auto px-gutter-lg py-gutter-xl flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Booking Details Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="border border-outline-variant rounded-md p-gutter-lg bg-surface flex flex-col gap-gutter-lg">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBn5f1a36N419TjslxAeCahN7NMeVAxzB4L3H8x7maByewYqsSzJUkcxcYkMYW9YqFOxOiVWTdti3sp1QE3KRAymHwhnSTsmxhi5SHOvXCs-VFLY-EcRzKTQY8Caev9sxMCQ2qhXPwK1q4TRt8yNjh_C_GEu_-43AVwFeuqUg0FWOCf0AaaCMjzOo-c9fymOcjWGrXmiv7iF7ksVcNEk2SMfhE_x-bgj2ynv1tposewJxWsrAwEB5fi" alt="AC service and repair" class="w-24 h-18 rounded object-cover shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Booking #UC-849201</span>
+              <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AC service &amp; repair</h1>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Today, 13 December · 3:00 PM · Est. 60 mins</p>
+            </div>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">Appointment confirmed</span>
+          </span>
+        </header>
+
+        <div class="grid grid-cols-2 gap-gutter-md py-gutter-md border-y border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Customer</span>
+            <span class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">Ananya Verma</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Service address</span>
+            <span class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">H37, Block H, Saket, New Delhi - 110017</span>
+          </div>
+        </div>
+
+        <!-- 30-Minute Arrival Check-In Card (shown when 30 mins away) -->
+        <section id="checkin-30m-card" data-component-id="card-checkin" data-component-type="card" data-component-variant="outlined" class="border border-primary rounded-md bg-primary-container p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-headline-md shrink-0" aria-hidden="true">schedule</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-primary-container" data-design-text-token="label-md">30-MINUTE ARRIVAL CHECK-IN</span>
+              <h2 class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">Can you arrive by 3:00 PM?</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Your response immediately updates Ananya Verma&#39;s booking status.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="#ontime" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-10 rounded font-label text-label-lg">
+              <span data-design-text-token="label-lg">I&#39;ll arrive on time</span>
+            </a>
+            <a href="#delay" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-surface text-primary border border-primary px-gutter-lg py-gutter-sm min-h-10 rounded font-label text-label-lg">
+              <span data-design-text-token="label-lg">I&#39;m running late</span>
+            </a>
+            <a href="#cancel" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center bg-surface text-error border border-outline-variant px-gutter-lg py-gutter-sm min-h-10 rounded font-label text-label-lg">
+              <span data-design-text-token="label-lg">Cancel appointment</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Earlier Update Action (when >30 mins away) -->
+        <div id="early-update-row" class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Need to report a delay or cancel earlier than 30 minutes before?</span>
+          <button id="toggle-early-actions" type="button" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface font-label text-label-lg text-on-surface hover:bg-surface-container-low shrink-0">
+            <span data-design-text-token="label-lg">Update appointment</span>
+          </button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Separate Demo Time Controls + Wireframe Annotations -->
+    <aside aria-label="Demo time controls and wireframe annotations" class="border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">DEMO TIME CONTROLS (SEPARATE FROM PRO UI):</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="demo-time-30m" type="button" class="px-gutter-sm py-gutter-xs rounded border border-primary bg-surface font-label text-label-md text-primary"><span data-design-text-token="label-md">2:30 PM (30 mins away)</span></button>
+          <button id="demo-time-early" type="button" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">1:00 PM (2 hrs away)</span></button>
+        </div>
+      </div>
+      <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-primary" data-design-text-token="body-sm">FLOW: I&#39;ll arrive on time → Screen 5 | I&#39;m running late → Screen 6 | Cancel appointment → Screen 7</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Customer impact: &#34;Appointment confirmed&#34; displays on customer My bookings; check-in choices trigger live status updates.</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    const checkinCard = document.getElementById('checkin-30m-card');
+    document.getElementById('demo-time-30m').addEventListener('click', () => {
+      checkinCard.removeAttribute('hidden');
+    });
+    document.getElementById('demo-time-early').addEventListener('click', () => {
+      checkinCard.setAttribute('hidden', '');
+    });
+    document.getElementById('toggle-early-actions').addEventListener('click', () => {
+      checkinCard.toggleAttribute('hidden');
+    });
+  </script>
+
+
+</body></html>

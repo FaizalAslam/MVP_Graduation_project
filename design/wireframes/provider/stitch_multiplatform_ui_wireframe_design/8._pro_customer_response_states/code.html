@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8. Customer Response States — Urban Company Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6E42E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F3EFFD',
+        'on-primary-container': '#4A25AA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'surface-container-low': '#F7F7F7',
+        'surface-container': '#EFEFEF',
+        'on-surface-variant': '#545454',
+        'outline': '#D1D5DB',
+        'outline-variant': '#E5E7EB',
+        'brand-black': '#0F0F0F',
+        'on-brand-black': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF6E6',
+        'on-warning-container': '#78350F',
+        'warning-badge': '#FBE6C2',
+        'on-warning-badge': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'promo-violet': '#7C4DFF',
+        'on-promo-violet': '#FFFFFF',
+        'promo-magenta': '#9D174D',
+        'on-promo-magenta': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Pro Navigation -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#dashboard" aria-label="Back to My appointments" class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="w-8 h-8 rounded bg-brand-black text-on-brand-black flex items-center justify-center">
+            <span class="font-headline text-label-md" data-design-text-token="label-md">UC</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Customer response states</span>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-low font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Screen 8 · Customer Sync States</span>
+      </div>
+    </header>
+
+    <!-- Main 2x2 Grid of All Customer Response & Edge States -->
+    <main class="max-w-6xl w-full mx-auto px-gutter-lg py-gutter-xl flex-1 flex flex-col gap-gutter-lg">
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Booking #UC-849201 · Live response states</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">All states reference the same booking between Rahul Sharma and Ananya Verma.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+
+        <!-- State A: Customer Agrees to Wait -->
+        <article class="border border-outline-variant rounded-md p-gutter-lg bg-surface flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">STATE 1 · AGREED TO WAIT</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Acknowledged</span>
+            </div>
+            <h2 class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">Customer agreed to arrival by 3:30 PM.</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Ananya Verma tapped &#34;Wait until 3:30 PM&#34;. If you update your arrival estimate again, fresh customer acknowledgement will be requested.</p>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">AC service &amp; repair · 3:30 PM</span>
+            <a href="#report-delay" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">Update estimate again</a>
+          </div>
+        </article>
+
+        <!-- State B: Customer Reschedules -->
+        <article class="border border-outline-variant rounded-md p-gutter-lg bg-surface flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">STATE 2 · CUSTOMER RESCHEDULED</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">New slot confirmed</span>
+            </div>
+            <h2 class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">New appointment: Today · 4:00 PM</h2>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums text-pretty" data-design-text-token="body-md">Original 3:00 PM slot is marked Rescheduled. Slot 4:00 PM was offered from Rahul Sharma&#39;s single-provider availability.</p>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">3:00 PM → Rescheduled</span>
+            <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Active: Today · 4:00 PM</span>
+          </div>
+        </article>
+
+        <!-- State C: Waiting for Customer Response -->
+        <article class="border border-outline-variant rounded-md p-gutter-lg bg-surface flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">STATE 3 · NO RESPONSE YET</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-badge text-on-warning-badge font-label text-label-md" data-design-text-token="label-md">Pending</span>
+            </div>
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Waiting for customer response.</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Ananya Verma has not yet chosen between waiting until 3:30 PM or picking another slot.</p>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Sent at 2:31 PM</span>
+            <span class="font-label text-label-md text-on-warning-badge" data-design-text-token="label-md">Awaiting customer action</span>
+          </div>
+        </article>
+
+        <!-- State D: Stale Booking / Sync Error & Retry -->
+        <article class="border border-error rounded-md p-gutter-lg bg-surface flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-error" data-design-text-token="label-md">STATE 4 · STALE BOOKING / RETRY</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low text-error font-label text-label-md" data-design-text-token="label-md">Sync conflict</span>
+            </div>
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Booking updated by customer</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">This booking changed while your screen was open (e.g., customer cancelled or rescheduled). Refresh to load the latest state before submitting.</p>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-end gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-gutter-xs rounded border border-primary text-primary font-label text-label-md hover:bg-primary-container">
+              <span data-design-text-token="label-md">Refresh &amp; retry</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+    </main>
+
+    <!-- Wireframe Flow & Customer-Sync Annotations -->
+    <aside aria-label="Wireframe navigation annotations" class="border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-primary" data-design-text-token="body-sm">FLOW: Screen 6 (Report a Delay) → Screen 8 (Customer Response States) → Screen 3: Upcoming / History</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Customer impact: Every customer tap on &#34;Wait until 3:30 PM&#34; or &#34;Today · 4:00 PM&#34; syncs back to Rahul Sharma&#39;s Upcoming list; cancelled bookings never appear active.</span>
+      </div>
+    </aside>
+
+  </div>
+
+
+</body></html>

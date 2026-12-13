@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7. Cancel Appointment — Urban Company Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6E42E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F3EFFD',
+        'on-primary-container': '#4A25AA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'surface-container-low': '#F7F7F7',
+        'surface-container': '#EFEFEF',
+        'on-surface-variant': '#545454',
+        'outline': '#D1D5DB',
+        'outline-variant': '#E5E7EB',
+        'brand-black': '#0F0F0F',
+        'on-brand-black': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF6E6',
+        'on-warning-container': '#78350F',
+        'warning-badge': '#FBE6C2',
+        'on-warning-badge': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'promo-violet': '#7C4DFF',
+        'on-promo-violet': '#FFFFFF',
+        'promo-magenta': '#9D174D',
+        'on-promo-magenta': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Pro Navigation -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#details" aria-label="Back to Appointment details" class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="w-8 h-8 rounded bg-brand-black text-on-brand-black flex items-center justify-center">
+            <span class="font-headline text-label-md" data-design-text-token="label-md">UC</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Cancel appointment</span>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-low font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Screen 7 · Cancel Appointment</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-3xl w-full mx-auto px-gutter-lg py-gutter-xl flex-1 flex flex-col gap-gutter-lg">
+
+      <section aria-labelledby="cancel-heading" class="border border-outline-variant rounded-md p-gutter-xl bg-surface flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Booking #UC-849201 · AC service &amp; repair · Today, 3:00 PM</span>
+          <h1 id="cancel-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Why do you need to cancel?</h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Cancelling a confirmed appointment notifies Ananya Verma immediately. Internal notes stay private; the customer only sees a customer-safe version of the reason.</p>
+        </div>
+
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-md text-on-surface mb-gutter-xs" data-design-text-token="label-md">Select a cancellation reason (required)</legend>
+
+          <label class="flex items-center gap-gutter-sm p-gutter-md border border-outline-variant rounded cursor-pointer hover:bg-surface-container-low">
+            <input type="radio" name="cancel-reason" value="transport" checked class="text-primary focus:ring-primary">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Transport disruption (e.g., vehicle breakdown)</span>
+          </label>
+
+          <label class="flex items-center gap-gutter-sm p-gutter-md border border-outline-variant rounded cursor-pointer hover:bg-surface-container-low">
+            <input type="radio" name="cancel-reason" value="equipment" class="text-primary focus:ring-primary">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Equipment issue (missing or faulty repair tool)</span>
+          </label>
+
+          <label class="flex items-center gap-gutter-sm p-gutter-md border border-outline-variant rounded cursor-pointer hover:bg-surface-container-low">
+            <input type="radio" name="cancel-reason" value="emergency" class="text-primary focus:ring-primary">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Personal or family emergency</span>
+          </label>
+
+          <label class="flex items-center gap-gutter-sm p-gutter-md border border-outline-variant rounded cursor-pointer hover:bg-surface-container-low">
+            <input type="radio" name="cancel-reason" value="other" id="radio-other" class="text-primary focus:ring-primary">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Other (requires explanation)</span>
+          </label>
+        </fieldset>
+
+        <!-- Explanation Field for "Other" -->
+        <div id="other-explanation-box" hidden class="flex flex-col gap-gutter-xs">
+          <label for="other-explanation" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Explanation (required for Other)</label>
+          <textarea id="other-explanation" rows="3" placeholder="Briefly explain why you cannot complete this appointment..." class="rounded border border-outline bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0"></textarea>
+        </div>
+
+        <!-- Customer-Safe Version Notice -->
+        <div class="rounded bg-surface-container-low p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">visibility</span>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Customer-safe message preview: &#34;Your professional is unavailable due to an unexpected travel disruption. We are helping you rebook.&#34;</p>
+        </div>
+
+        <!-- Final Confirmation Dialog Box -->
+        <div class="border border-error rounded-md p-gutter-md flex flex-col gap-gutter-md bg-surface">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-error text-title-lg shrink-0" aria-hidden="true">warning</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Final confirmation required</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">This booking will be removed from Upcoming and moved to History. This cannot be undone.</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <a href="#details" class="px-gutter-lg py-gutter-sm rounded border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">Keep appointment</span>
+            </a>
+            <button id="confirm-cancel-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-10 rounded font-label text-label-lg hover:opacity-95">
+              <span data-design-text-token="label-lg">Cancel appointment and notify customer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Post-Submission History Record -->
+        <div id="cancel-history-record" class="border border-outline-variant rounded-md p-gutter-md bg-surface-container-low flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-md text-error" data-design-text-token="label-md">Recorded in History · Cancelled</span>
+            <span class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">Reason: Transport disruption · Cancelled on 13 Dec 2026 at 2:32 PM</span>
+          </div>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Removed from Active</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Wireframe Flow & Customer-Sync Annotations -->
+    <aside aria-label="Wireframe navigation annotations" class="border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-primary" data-design-text-token="body-sm">FLOW: Screen 4 (Cancel appointment) → Screen 7 → Screen 3: History tab (Active tab cleared)</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Customer impact: Booking is marked Cancelled with customer-safe reason; never shown as active.</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    const radios = document.querySelectorAll('input[name="cancel-reason"]');
+    const otherBox = document.getElementById('other-explanation-box');
+    radios.forEach((r) => {
+      r.addEventListener('change', () => {
+        if (document.getElementById('radio-other').checked) {
+          otherBox.removeAttribute('hidden');
+        } else {
+          otherBox.setAttribute('hidden', '');
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

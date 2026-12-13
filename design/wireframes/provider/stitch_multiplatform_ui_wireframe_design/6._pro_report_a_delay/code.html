@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6. Report a Delay — Urban Company Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6E42E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F3EFFD',
+        'on-primary-container': '#4A25AA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'surface-container-low': '#F7F7F7',
+        'surface-container': '#EFEFEF',
+        'on-surface-variant': '#545454',
+        'outline': '#D1D5DB',
+        'outline-variant': '#E5E7EB',
+        'brand-black': '#0F0F0F',
+        'on-brand-black': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF6E6',
+        'on-warning-container': '#78350F',
+        'warning-badge': '#FBE6C2',
+        'on-warning-badge': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'promo-violet': '#7C4DFF',
+        'on-promo-violet': '#FFFFFF',
+        'promo-magenta': '#9D174D',
+        'on-promo-magenta': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Pro Navigation -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#details" aria-label="Back to Appointment details" class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="w-8 h-8 rounded bg-brand-black text-on-brand-black flex items-center justify-center">
+            <span class="font-headline text-label-md" data-design-text-token="label-md">UC</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Report a delay</span>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-low font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Screen 6 · Report a Delay</span>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Layout: Form + Live Customer Preview -->
+    <main class="max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl flex-1 grid grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left: Delay Form -->
+      <section aria-labelledby="delay-form-heading" class="col-span-7 border border-outline-variant rounded-md p-gutter-lg bg-surface flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Booking #UC-849201 · AC service &amp; repair</span>
+          <h1 id="delay-form-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Update expected arrival time</h1>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Original appointment time: Today, 13 December · 3:00 PM</p>
+        </div>
+
+        <form id="delay-form" class="flex flex-col gap-gutter-md" novalidate>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="delay-date" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Revised arrival date</label>
+              <input id="delay-date" type="date" value="2026-12-13" class="rounded border border-outline bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="delay-time" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Revised arrival time</label>
+              <input id="delay-time" type="time" value="15:30" class="rounded border border-outline bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+            </div>
+          </div>
+
+          <!-- Calculated Delay Pill -->
+          <div id="calculated-delay-row" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-warning-container">
+            <span class="material-symbols-outlined text-warning text-title-md" aria-hidden="true">schedule</span>
+            <span id="calculated-delay-text" class="font-label text-label-lg text-on-warning-container tabular-nums" data-design-text-token="label-lg">Calculated delay: 30 minutes later</span>
+          </div>
+
+          <!-- Past / Earlier Validation Error -->
+          <div id="delay-validation-error" hidden role="alert" class="border border-error rounded bg-surface-container-low p-gutter-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-error text-title-md" aria-hidden="true">error</span>
+            <span class="font-body text-body-sm text-error" data-design-text-token="body-sm">Revised arrival cannot be in the past or earlier than the 3:00 PM appointment.</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="delay-reason" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Reason for delay (optional)</label>
+            <select id="delay-reason" class="rounded border border-outline bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <option value="traffic">Heavy traffic en route</option>
+              <option value="previous_job">Previous job ran over</option>
+              <option value="weather">Weather conditions</option>
+            </select>
+          </div>
+
+          <button id="delay-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-11 rounded font-label text-label-lg hover:opacity-95 disabled:opacity-40">
+            <span id="delay-submit-label" data-design-text-token="label-lg">Confirm delay and notify customer</span>
+          </button>
+        </form>
+
+        <!-- Post-Submission Status -->
+        <div id="delay-waiting-banner" role="status" class="border border-warning rounded-md bg-warning-container p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-warning text-title-lg" aria-hidden="true">hourglass_top</span>
+            <span class="font-label text-label-lg text-on-warning-container" data-design-text-token="label-lg">Waiting for customer response.</span>
+          </div>
+          <a href="#responses" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">View response states →</a>
+        </div>
+      </section>
+
+      <!-- Right: Customer-Facing Update Preview -->
+      <aside aria-labelledby="preview-heading" class="col-span-5 border border-outline-variant rounded-md p-gutter-lg bg-surface-container-low flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="preview-heading" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Customer-facing update preview</h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-badge text-on-warning-badge font-label text-label-sm" data-design-text-token="label-sm">Delayed</span>
+        </div>
+
+        <div class="border border-outline-variant rounded-md bg-surface p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="bg-warning-container rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-warning text-title-lg shrink-0" aria-hidden="true">schedule</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Your professional is running late</span>
+                <span id="preview-arrival" class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Expected arrival: 3:30 PM</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Originally scheduled for 3:00 PM</span>
+                <span class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">We&#39;re sorry for the delay. Thank you for your patience and support.</span>
+              </div>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Customer sees: &#34;Wait until [revised time]&#34; or &#34;Choose another time&#34; from Rahul Sharma&#39;s open slots.</p>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- Wireframe Flow & Customer-Sync Annotations -->
+    <aside aria-label="Wireframe navigation annotations" class="border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-primary" data-design-text-token="body-sm">FLOW: Screen 4 (I&#39;m running late) → Screen 6 → Confirm delay → Screen 8: Customer Response States</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Customer impact: Switches customer My bookings card to &#34;Delayed&#34; with amber banner &amp; reschedule options.</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    const timeInput = document.getElementById('delay-time');
+    const delayText = document.getElementById('calculated-delay-text');
+    const previewArrival = document.getElementById('preview-arrival');
+    const errBox = document.getElementById('delay-validation-error');
+    const submitBtn = document.getElementById('delay-submit-btn');
+
+    timeInput.addEventListener('change', () => {
+      const [h, m] = timeInput.value.split(':').map(Number);
+      const mins = h * 60 + m;
+      const orig = 15 * 60;
+      if (mins <= orig) {
+        errBox.removeAttribute('hidden');
+        submitBtn.disabled = true;
+      } else {
+        errBox.setAttribute('hidden', '');
+        submitBtn.disabled = false;
+        const diff = mins - orig;
+        delayText.textContent = `Calculated delay: ${diff} minutes later`;
+        const h12 = h > 12 ? h - 12 : h;
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        previewArrival.textContent = `Expected arrival: ${h12}:${String(m).padStart(2, '0')} ${ampm}`;
+      }
+    });
+  </script>
+
+
+</body></html>

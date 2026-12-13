@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2. Professional Login — Urban Company Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6E42E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F3EFFD',
+        'on-primary-container': '#4A25AA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'surface-container-low': '#F7F7F7',
+        'surface-container': '#EFEFEF',
+        'on-surface-variant': '#545454',
+        'outline': '#D1D5DB',
+        'outline-variant': '#E5E7EB',
+        'brand-black': '#0F0F0F',
+        'on-brand-black': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF6E6',
+        'on-warning-container': '#78350F',
+        'warning-badge': '#FBE6C2',
+        'on-warning-badge': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'promo-violet': '#7C4DFF',
+        'on-promo-violet': '#FFFFFF',
+        'promo-magenta': '#9D174D',
+        'on-promo-magenta': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#role-selection" aria-label="Back to role selection" class="w-9 h-9 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="w-8 h-8 rounded bg-brand-black text-on-brand-black flex items-center justify-center">
+            <span class="font-headline text-label-md" data-design-text-token="label-md">UC</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Urban Company Pro</span>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-low font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Screen 2 · Professional Login</span>
+      </div>
+    </header>
+
+    <!-- Login Card -->
+    <main class="flex-1 flex items-center justify-center px-gutter-lg py-gutter-xl">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+
+        <div class="border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg bg-surface">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Service professional log in</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Sign in to manage your assigned Urban Company appointments.</p>
+          </div>
+
+          <!-- Validation Error Banner (hidden by default, shown on invalid submit) -->
+          <div id="login-error-banner" hidden role="alert" class="border border-error rounded bg-surface-container-low p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-error shrink-0" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-md text-error" data-design-text-token="label-md">Invalid credentials</span>
+              <span id="login-error-text" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Enter the predefined professional phone/email and password.</span>
+            </div>
+          </div>
+
+          <form id="pro-login-form" class="flex flex-col gap-gutter-md" novalidate>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="pro-identifier" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Phone number or email</label>
+              <input id="pro-identifier" type="text" value="+91 98112 40912" placeholder="e.g. +91 98112 40912 or rahul.sharma@uc-pro.demo" class="w-full rounded border border-outline bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-0">
+              <span id="identifier-error" hidden class="font-body text-body-sm text-error" data-design-text-token="body-sm">Phone number or email is required.</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="pro-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+              <input id="pro-password" type="password" value="Demo@2026" placeholder="Enter password" class="w-full rounded border border-outline bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              <span id="password-error" hidden class="font-body text-body-sm text-error" data-design-text-token="body-sm">Password must be at least 6 characters.</span>
+            </div>
+
+            <!-- COMPONENT: button-primary -->
+            <button id="login-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-11 rounded font-label text-label-lg hover:opacity-95">
+              <span data-design-text-token="label-lg">Log in</span>
+            </button>
+          </form>
+
+          <p class="font-body text-body-sm text-on-surface-variant text-center pt-gutter-sm border-t border-outline-variant" data-design-text-token="body-sm">
+            Single predefined professional account only. Provider self-signup is disabled in this MVP.
+          </p>
+        </div>
+
+        <!-- Clearly Labelled Demo Credentials Box -->
+        <section aria-label="Demo credentials" class="border border-outline-variant rounded-md bg-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">DEMO CREDENTIALS (TESTING ONLY)</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">ID: PRO-1042</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">Professional: Rahul Sharma · +91 98112 40912 (or rahul.sharma@uc-pro.demo)</p>
+          <p class="font-body text-body-sm text-on-surface tabular-nums" data-design-text-token="body-sm">Password: Demo@2026</p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button id="demo-fill-invalid" type="button" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface font-label text-label-md text-on-surface-variant hover:text-on-surface">
+              <span data-design-text-token="label-md">Preview validation error</span>
+            </button>
+            <button id="demo-fill-valid" type="button" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface font-label text-label-md text-primary">
+              <span data-design-text-token="label-md">Reset demo credentials</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Wireframe Flow & Customer-Sync Annotations -->
+    <aside aria-label="Wireframe navigation annotations" class="border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">FLOW:</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">← Back to Screen 1: Role Selection</span>
+          <span class="text-on-surface-variant" aria-hidden="true">|</span>
+          <span class="font-body text-body-sm text-primary" data-design-text-token="body-sm">Log in (Valid) → Screen 3: My Appointments Dashboard</span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Customer impact: Authenticates Rahul Sharma; no customer-facing change.</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    const form = document.getElementById('pro-login-form');
+    const idInput = document.getElementById('pro-identifier');
+    const pwInput = document.getElementById('pro-password');
+    const errBanner = document.getElementById('login-error-banner');
+    const idErr = document.getElementById('identifier-error');
+    const pwErr = document.getElementById('password-error');
+
+    document.getElementById('demo-fill-invalid').addEventListener('click', () => {
+      idInput.value = '';
+      pwInput.value = '123';
+      errBanner.removeAttribute('hidden');
+      idErr.removeAttribute('hidden');
+      pwErr.removeAttribute('hidden');
+    });
+
+    document.getElementById('demo-fill-valid').addEventListener('click', () => {
+      idInput.value = '+91 98112 40912';
+      pwInput.value = 'Demo@2026';
+      errBanner.setAttribute('hidden', '');
+      idErr.setAttribute('hidden', '');
+      pwErr.setAttribute('hidden', '');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+      if (!idInput.value.trim()) { idErr.removeAttribute('hidden'); valid = false; } else { idErr.setAttribute('hidden', ''); }
+      if (pwInput.value.length < 6) { pwErr.removeAttribute('hidden'); valid = false; } else { pwErr.setAttribute('hidden', ''); }
+      if (!valid || (idInput.value.trim() !== '+91 98112 40912' && idInput.value.trim() !== 'rahul.sharma@uc-pro.demo') || pwInput.value !== 'Demo@2026') {
+        errBanner.removeAttribute('hidden');
+      } else {
+        errBanner.setAttribute('hidden', '');
+      }
+    });
+  </script>
+
+
+</body></html>

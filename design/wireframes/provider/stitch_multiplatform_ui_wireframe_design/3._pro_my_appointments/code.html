@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. My Appointments Dashboard — Urban Company Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6E42E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F3EFFD',
+        'on-primary-container': '#4A25AA',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F0F0F',
+        'surface-container-low': '#F7F7F7',
+        'surface-container': '#EFEFEF',
+        'on-surface-variant': '#545454',
+        'outline': '#D1D5DB',
+        'outline-variant': '#E5E7EB',
+        'brand-black': '#0F0F0F',
+        'on-brand-black': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF6E6',
+        'on-warning-container': '#78350F',
+        'warning-badge': '#FBE6C2',
+        'on-warning-badge': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'promo-violet': '#7C4DFF',
+        'on-promo-violet': '#FFFFFF',
+        'promo-magenta': '#9D174D',
+        'on-promo-magenta': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Pro Navigation -->
+    <header class="sticky top-0 z-30 border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-brand-black text-on-brand-black flex items-center justify-center">
+            <span class="font-headline text-label-md" data-design-text-token="label-md">UC</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Urban Company Pro</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center text-on-surface">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Rahul Sharma</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">AC &amp; Appliance Specialist</span>
+            </div>
+          </div>
+          <a href="#logout" class="px-gutter-md py-gutter-xs rounded border border-outline-variant font-label text-label-md text-on-surface-variant hover:text-on-surface">
+            <span data-design-text-token="label-md">Log out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="max-w-4xl w-full mx-auto px-gutter-lg py-gutter-xl flex-1 flex flex-col gap-gutter-lg">
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">My appointments</h1>
+        <span class="px-gutter-sm py-gutter-xs rounded bg-surface-container-low font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Screen 3 · Dashboard</span>
+      </div>
+
+      <!-- COMPONENT: tabs-horizontal -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Appointment categories" class="flex items-center gap-gutter-lg border-b border-outline-variant">
+          <button role="tab" id="tab-new" aria-selected="true" aria-controls="panel-new" tabindex="0" class="pb-gutter-sm border-b-2 border-primary text-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">New requests (1)</span>
+          </button>
+          <button role="tab" id="tab-upcoming" aria-selected="false" aria-controls="panel-upcoming" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Upcoming (1)</span>
+          </button>
+          <button role="tab" id="tab-history" aria-selected="false" aria-controls="panel-history" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">History (1)</span>
+          </button>
+        </div>
+
+        <!-- New Requests Panel -->
+        <div role="tabpanel" id="panel-new" aria-labelledby="tab-new" tabindex="0" class="pt-gutter-lg flex flex-col gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="border border-outline-variant rounded-md p-gutter-lg bg-surface flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Booking #UC-849218</span>
+                <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Split AC Foam-jet Service</h2>
+                <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Today, 13 December · 5:30 PM · Est. 45 mins</p>
+              </div>
+              <span data-component-id="badge-pending" data-component-type="badge" data-component-variant="status" role="status" class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-md">
+                <span data-design-text-token="label-md">Awaiting acceptance</span>
+              </span>
+            </header>
+
+            <div class="grid grid-cols-2 gap-gutter-md py-gutter-sm border-y border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">person</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Customer: Vikram Malhotra</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Area: Malviya Nagar, New Delhi</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Declining an unaccepted request reassigns it before confirmation (distinct from cancelling a confirmed appointment).</p>
+              <div class="flex items-center gap-gutter-sm">
+                <button id="decline-open-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center bg-surface text-on-surface border border-outline-variant px-gutter-md py-gutter-sm min-h-10 rounded font-label text-label-lg hover:bg-surface-container-low">
+                  <span data-design-text-token="label-lg">Decline request</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-10 rounded font-label text-label-lg hover:opacity-95">
+                  <span data-design-text-token="label-lg">Accept appointment</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Decline Reason Form (revealed on Decline request) -->
+            <div id="decline-reason-box" hidden class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+              <label for="decline-reason-select" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Reason for declining request (required)</label>
+              <div class="flex items-center gap-gutter-sm">
+                <select id="decline-reason-select" class="flex-1 rounded border border-outline bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                  <option value>Select a reason...</option>
+                  <option value="schedule">Conflicts with existing appointment</option>
+                  <option value="distance">Outside current service area</option>
+                  <option value="equipment">Required tools unavailable</option>
+                </select>
+                <button type="button" class="px-gutter-md py-gutter-sm min-h-10 rounded bg-brand-black text-on-brand-black font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Confirm decline</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Upcoming Panel -->
+        <div role="tabpanel" id="panel-upcoming" aria-labelledby="tab-upcoming" tabindex="0" hidden class="pt-gutter-lg flex flex-col gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="border border-outline-variant rounded-md p-gutter-lg bg-surface flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Booking #UC-849201</span>
+                <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">AC service &amp; repair</h2>
+                <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Today, 13 December · 3:00 PM · Est. 60 mins</p>
+              </div>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-md">
+                <span data-design-text-token="label-md">Confirmed</span>
+              </span>
+            </header>
+
+            <div class="grid grid-cols-2 gap-gutter-md py-gutter-sm border-y border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">person</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Customer: Ananya Verma</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Area: Saket, New Delhi</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end">
+              <a href="#details" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-lg py-gutter-sm min-h-10 rounded font-label text-label-lg">
+                <span data-design-text-token="label-lg">Open appointment details</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- History Panel -->
+        <div role="tabpanel" id="panel-history" aria-labelledby="tab-history" tabindex="0" hidden class="pt-gutter-lg flex flex-col gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="border border-outline-variant rounded-md p-gutter-lg bg-surface flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">Booking #UC-848904</span>
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Washing Machine Check-up</h2>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Yesterday, 12 December · 11:00 AM · 45 mins · Meera Nair · Hauz Khas</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Completed</span>
+          </article>
+        </div>
+
+        <!-- Empty State (Demo toggleable) -->
+        <div id="state-empty" hidden class="mt-gutter-lg border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-display-lg text-on-surface-variant" aria-hidden="true">event_available</span>
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">No appointments in this tab</h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">New customer requests assigned to Rahul Sharma will appear here automatically.</p>
+        </div>
+
+        <!-- Loading State (Demo toggleable) -->
+        <div id="state-loading" hidden class="mt-gutter-lg border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="h-5 w-40 rounded bg-surface-container animate-pulse"></div>
+          <div class="h-6 w-64 rounded bg-surface-container animate-pulse"></div>
+          <div class="h-4 w-full rounded bg-surface-container-low animate-pulse"></div>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Loading assigned appointments...</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Separate Demo State Controls + Wireframe Annotations -->
+    <aside aria-label="Demo controls and wireframe annotations" class="border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+        <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">DEMO STATE CONTROLS (SEPARATE FROM PRO UI):</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-show-normal" type="button" class="px-gutter-sm py-gutter-xs rounded border border-primary bg-surface font-label text-label-md text-primary"><span data-design-text-token="label-md">Populated</span></button>
+          <button id="btn-show-empty" type="button" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Empty state</span></button>
+          <button id="btn-show-loading" type="button" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Loading state</span></button>
+        </div>
+      </div>
+      <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-primary" data-design-text-token="body-sm">FLOW: Accept appointment → Upcoming tab → Screen 4: Appointment Details | Decline request → Reassigns booking</span>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Customer impact: Accepting confirms booking on customer &#34;My bookings&#34;; declining keeps customer status pending reassignment.</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+    const emptyBox = document.getElementById('state-empty');
+    const loadingBox = document.getElementById('state-loading');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        emptyBox.setAttribute('hidden', '');
+        loadingBox.setAttribute('hidden', '');
+        tabs.forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('tabindex', '-1');
+          t.classList.remove('border-primary', 'text-primary');
+          t.classList.add('border-transparent', 'text-on-surface-variant');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.setAttribute('tabindex', '0');
+        tab.classList.add('border-primary', 'text-primary');
+        tab.classList.remove('border-transparent', 'text-on-surface-variant');
+        panels.forEach((p) => p.setAttribute('hidden', ''));
+        document.getElementById(tab.getAttribute('aria-controls')).removeAttribute('hidden');
+      });
+    });
+
+    document.getElementById('decline-open-btn').addEventListener('click', () => {
+      document.getElementById('decline-reason-box').toggleAttribute('hidden');
+    });
+
+    document.getElementById('btn-show-empty').addEventListener('click', () => {
+      panels.forEach((p) => p.setAttribute('hidden', ''));
+      loadingBox.setAttribute('hidden', '');
+      emptyBox.removeAttribute('hidden');
+    });
+
+    document.getElementById('btn-show-loading').addEventListener('click', () => {
+      panels.forEach((p) => p.setAttribute('hidden', ''));
+      emptyBox.setAttribute('hidden', '');
+      loadingBox.removeAttribute('hidden');
+    });
+
+    document.getElementById('btn-show-normal').addEventListener('click', () => {
+      emptyBox.setAttribute('hidden', '');
+      loadingBox.setAttribute('hidden', '');
+      document.getElementById('tab-new').click();
+    });
+  </script>
+
+
+</body></html>
