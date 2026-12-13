@@ -1,0 +1,46 @@
+{
+  "name": "uc-appointment-reliability",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "overrides": {
+    "nanoid": "3.3.18"
+  },
+  "dependencies": {
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "playwright": "1.63.0",
+    "typescript": "5.9.3",
+    "vite": "8.0.8"
+  },
+  "scripts": {
+    "predev": "node node_modules/typescript/bin/tsc -p packages/contracts/tsconfig.json",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "presmoke": "npm run build",
+    "smoke": "node scripts/smoke.mjs",
+    "presmoke:dev": "node node_modules/typescript/bin/tsc -p packages/contracts/tsconfig.json",
+    "smoke:dev": "node scripts/smoke-dev.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "pretest": "node node_modules/typescript/bin/tsc -p packages/contracts/tsconfig.json",
+    "test": "node --test tests/integration/*.test.ts",
+    "pretest:e2e": "npm run build",
+    "test:e2e": "node scripts/e2e.mjs",
+    "db:migrate": "node --env-file-if-exists=.env apps/api/src/db/cli.ts migrate",
+    "db:seed": "node --env-file-if-exists=.env apps/api/src/db/cli.ts seed",
+    "start": "node --env-file-if-exists=.env apps/api/dist/server.js",
+    "pretest:e2e:phase3": "npm run build",
+    "test:e2e:phase3": "node tests/e2e/phase3.mjs",
+    "verify": "node scripts/verify.mjs",
+    "pretest:e2e:phase6": "npm run build",
+    "test:e2e:phase6": "node tests/e2e/phase6.mjs"
+  }
+}
