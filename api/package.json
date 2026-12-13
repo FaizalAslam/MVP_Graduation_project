@@ -1,0 +1,8 @@
+{
+  "name": "@uc/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "description": "API source package; dependencies and scripts are managed from the MVP root"
+}
